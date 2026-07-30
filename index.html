@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambridge Fun for Starters - Full Test | Ms Mai Thùy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #EBF8F5;
+            --card-bg: #FFFFFF;
+            --question-bg: #F0F5F9;
+            --mint-dark: #00A884;
+            --mint-light: #E2F7F1;
+            --navy-text: #1E293B;
+            --orange-active: #F5A623;
+            --orange-light: #FFF8EB;
+            --green-select-bg: #E3F7EC;
+            --green-select-text: #15803D;
+            --green-submit: #1FAA59;
+            --border-color: #E2E8F0;
+            --text-subtext: #64748B;
+            --red-alert: #EF4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        /* BACKGROUND DOODLE PATTERN CUTE NHƯNG KHÔNG CHÓI MẮT */
+        body {
+            font-family: 'Nunito', 'Quicksand', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bg-page);
+            background-image: 
+                radial-gradient(#00A884 1.5px, transparent 1.5px),
+                radial-gradient(#F5A623 1.5px, #EBF8F5 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            color: var(--navy-text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 10px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .teacher-tag {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #1E293B;
+            background: #FFFFFF;
+            padding: 8px 22px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+            letter-spacing: 0.3px;
+            border: 2px solid var(--mint-light);
+            box-shadow: 0 4px 10px rgba(0, 168, 132, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .test-card {
+            width: 100%;
+            max-width: 980px;
+            background: var(--card-bg);
+            border-radius: 28px;
+            box-shadow: 0 14px 35px rgba(0, 168, 132, 0.12);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            min-height: 660px;
+            border: 3px solid #FFFFFF;
+        }
+
+        .test-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 28px;
+            border-bottom: 2px solid var(--border-color);
+            background: #FAFCFF;
+        }
+
+        .header-title-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--mint-dark);
+        }
+
+        .timer-badge {
+            background: var(--mint-light);
+            color: var(--mint-dark);
+            padding: 6px 20px;
+            border-radius: 8px 20px 8px 20px;
+            font-weight: 800;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .timer-badge.warning {
+            background: #FEE2E2;
+            color: var(--red-alert);
+            border-color: var(--red-alert);
+            animation: pulse-alert 1s infinite;
+        }
+
+        @keyframes pulse-alert {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: #94A3B8;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .test-body {
+            padding: 24px 36px;
+            flex: 1;
+            overflow-y: auto;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .question-panel {
+            background-color: var(--question-bg);
+            border-radius: 24px;
+            padding: 24px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 16px;
+            border: 2px solid #E2E8F0;
+        }
+
+        .question-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #1D4ED8;
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        .btn-translate {
+            background: white;
+            border: 1.5px solid #CBD5E0;
+            border-radius: 20px;
+            padding: 5px 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #475569;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .btn-translate:hover {
+            border-color: var(--mint-dark);
+            color: var(--mint-dark);
+            transform: scale(1.03);
+        }
+
+        .translate-content {
+            display: none;
+            background: #E0F2FE;
+            color: #0369A1;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-style: italic;
+            font-weight: 700;
+        }
+
+        .audio-bar {
+            background: white;
+            padding: 10px 18px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border: 1.5px solid #E2E8F0;
+            margin: 4px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .btn-play {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--orange-active);
+            border: none;
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.15s;
+        }
+
+        .btn-play:hover:not(:disabled) {
+            transform: scale(1.1);
+        }
+
+        .btn-play:disabled {
+            background: #CBD5E0;
+            cursor: not-allowed;
+        }
+
+        .progress-track {
+            flex: 1;
+            height: 8px;
+            background: #E2E8F0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: var(--orange-active);
+            transition: width 0.2s linear;
+        }
+
+        .audio-time-txt {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #475569;
+            min-width: 42px;
+        }
+
+        .audio-count-note {
+            font-size: 0.8rem;
+            color: var(--red-alert);
+            font-weight: 800;
+        }
+
+        .book-img-box {
+            width: 100%;
+            background: white;
+            padding: 14px;
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            margin-bottom: 10px;
+            min-height: 180px;
+            justify-content: center;
+            border: 2px dashed #CBD5E0;
+        }
+
+        .book-img-box img {
+            max-width: 100%;
+            max-height: 420px;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .img-error-note {
+            font-size: 0.9rem;
+            color: #DC2626;
+            font-weight: 700;
+            margin-top: 8px;
+            display: none;
+            text-align: center;
+            background: #FEE2E2;
+            padding: 8px 14px;
+            border-radius: 8px;
+        }
+
+        .mcq-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .mcq-row {
+            background: white;
+            padding: 14px 18px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            border: 1px solid #F1F5F9;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .mcq-title {
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: var(--navy-text);
+        }
+
+        .pill-options {
+            display: flex;
+            gap: 12px;
+        }
+
+        .pill-btn {
+            width: 48px;
+            height: 42px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            background: white;
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            color: var(--navy-text);
+        }
+
+        .pill-btn:hover:not(:disabled) {
+            border-color: var(--mint-dark);
+            transform: translateY(-2px);
+        }
+
+        .pill-btn.selected {
+            background: var(--green-select-bg);
+            border-color: var(--green-submit);
+            color: var(--green-select-text);
+        }
+
+        .pill-btn.correct {
+            background: #DCFCE7 !important;
+            border-color: #16A34A !important;
+            color: #15803D !important;
+        }
+
+        .pill-btn.wrong {
+            background: #FEE2E2 !important;
+            border-color: #DC2626 !important;
+            color: #B91C1C !important;
+        }
+
+        .input-row {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            border: 1px solid #F1F5F9;
+        }
+
+        .write-input {
+            padding: 10px 16px;
+            font-size: 1.05rem;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            width: 220px;
+            font-weight: 700;
+            color: var(--navy-text);
+            outline: none;
+            font-family: inherit;
+        }
+
+        .write-input:focus {
+            border-color: var(--mint-dark);
+        }
+
+        .match-row {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border: 1px solid #F1F5F9;
+        }
+
+        /* READING SPECIFIC STYLES */
+        .yesno-btn {
+            padding: 10px 24px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            background: white;
+            font-weight: 800;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .yesno-btn:hover:not(:disabled) {
+            border-color: var(--mint-dark);
+            transform: translateY(-2px);
+        }
+        .yesno-btn.selected {
+            background: var(--green-select-bg);
+            border-color: var(--green-submit);
+            color: var(--green-select-text);
+        }
+        .yesno-btn.correct { background: #DCFCE7 !important; border-color: #16A34A !important; color: #15803D !important; }
+        .yesno-btn.wrong { background: #FEE2E2 !important; border-color: #DC2626 !important; color: #B91C1C !important; }
+
+        .spelling-slots {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .letter-slot {
+            width: 48px;
+            height: 48px;
+            border: 2px dashed #CBD5E0;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            font-weight: 800;
+            background: white;
+            cursor: pointer;
+            color: var(--navy-text);
+            transition: all 0.2s;
+        }
+        .letter-slot.correct-slot {
+            background: #DCFCE7 !important;
+            border-color: #16A34A !important;
+            color: #15803D !important;
+            border-style: solid;
+        }
+        .letter-slot.wrong-slot {
+            background: #FEE2E2 !important;
+            border-color: #DC2626 !important;
+            color: #B91C1C !important;
+            border-style: solid;
+        }
+
+        .letter-pool {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .letter-item {
+            width: 46px;
+            height: 46px;
+            background: white;
+            border: 2px solid var(--orange-active);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 800;
+            cursor: pointer;
+            color: var(--navy-text);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+            transition: transform 0.1s;
+        }
+        .letter-item:hover {
+            transform: scale(1.08);
+            background: #FFFBEB;
+        }
+        .letter-item:active {
+            transform: scale(0.95);
+        }
+
+        .correct-answer-label {
+            display: none;
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #16A34A;
+            margin-top: 4px;
+            background: #DCFCE7;
+            padding: 4px 12px;
+            border-radius: 8px;
+        }
+
+        .word-bank-box {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: white;
+            padding: 14px;
+            border-radius: 14px;
+            border: 2px solid #EDF2F7;
+            margin-bottom: 14px;
+            justify-content: center;
+        }
+        .word-pill {
+            padding: 8px 18px;
+            background: white;
+            border: 2px solid #CBD5E0;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .word-pill:hover {
+            border-color: var(--mint-dark);
+            transform: translateY(-2px);
+        }
+        .word-pill.active-drop {
+            background: var(--mint-dark);
+            border-color: var(--mint-dark);
+            color: white;
+        }
+        .word-dropzone {
+            display: inline-flex;
+            min-width: 85px;
+            height: 34px;
+            border: 2px dashed var(--mint-dark);
+            border-radius: 8px;
+            background: white;
+            align-items: center;
+            justify-content: center;
+            padding: 0 10px;
+            font-weight: 800;
+            color: var(--mint-dark);
+            cursor: pointer;
+            vertical-align: middle;
+            margin: 0 4px;
+        }
+
+        .explain-box {
+            display: none;
+            background: #FFFFFF;
+            border-left: 5px solid #3B82F6;
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin-top: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .side-nav-bar {
+            position: absolute;
+            top: 50%;
+            left: 10px;
+            right: 10px;
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+
+        .btn-side-arrow {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--mint-dark);
+            border: none;
+            color: white;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            pointer-events: auto;
+            box-shadow: 0 4px 10px rgba(0, 168, 132, 0.3);
+            transition: all 0.2s;
+        }
+
+        .btn-side-arrow:hover {
+            transform: scale(1.08);
+            background: #008f70;
+        }
+
+        .test-footer {
+            padding: 14px 28px;
+            background: #FAFCFF;
+            border-top: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .tabs-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 6px 18px;
+            border-radius: 20px;
+            border: 2px solid #CBD5E0;
+            background: white;
+            font-weight: 700;
+            color: #64748B;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--orange-active);
+        }
+
+        .tab-btn.active {
+            border-color: var(--orange-active);
+            color: var(--orange-active);
+            background: var(--orange-light);
+        }
+
+        .btn-submit {
+            background: var(--green-submit);
+            color: white;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 18px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(31, 170, 89, 0.25);
+            transition: all 0.2s;
+        }
+
+        .btn-submit:hover {
+            background: #169c4c;
+            transform: translateY(-1px);
+        }
+
+        .screen-modal {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: white;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .start-box {
+            max-width: 440px;
+            background: var(--question-bg);
+            padding: 36px;
+            border-radius: 24px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+            border: 2px solid var(--mint-light);
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1rem;
+            border: 2px solid #CBD5E0;
+            border-radius: 12px;
+            margin: 18px 0;
+            text-align: center;
+            font-weight: 700;
+            outline: none;
+        }
+
+        .name-input:focus {
+            border-color: var(--mint-dark);
+        }
+
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            text-align: left;
+        }
+        .report-table th, .report-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.95rem;
+        }
+        .report-table th {
+            background: #EDF2F7;
+            color: var(--navy-text);
+        }
+        .rank-tag {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+        .rank-mastered { background: #DCFCE7; color: #15803D; }
+        .rank-practice { background: #FEFCBF; color: #854D0E; }
+        .rank-weak { background: #FEE2E2; color: #B91C1C; }
+
+        #confetti-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 49;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="teacher-tag">
+        <span>🌟</span>
+        <span>Teacher: Ms Mai Thùy</span>
+        <span>🎈</span>
+    </div>
+
+    <div class="test-card">
+        <canvas id="confetti-canvas"></canvas>
+
+        <!-- START SCREEN -->
+        <div class="screen-modal" id="modal-start">
+            <div class="start-box">
+                <div style="font-size: 2.5rem; margin-bottom: 6px;">🎓✨</div>
+                <h1 style="color: var(--mint-dark); margin-bottom: 8px;">Fun for Starters (4th Ed)</h1>
+                <p style="color: var(--text-subtext); font-size: 0.95rem; font-weight: 600;">Cambridge Young Learners • Listening & Reading-Writing</p>
+                <input type="text" id="student-name-input" class="name-input" placeholder="Enter your full name here...">
+                <button class="btn-submit" style="width: 100%;" onclick="startTest()">Start Listening Test 🎧</button>
+            </div>
+        </div>
+
+        <!-- FINAL REPORT SCREEN (200 POINTS) -->
+        <div class="screen-modal" id="modal-report" style="display: none; overflow-y: auto; justify-content: flex-start; padding-top: 30px;">
+            <div style="font-size: 2.5rem; margin-bottom: 4px;">🏆</div>
+            <h1 style="color: var(--mint-dark); margin-bottom: 6px;">Cambridge Starters — Score Report</h1>
+            <p id="report-student-name" style="font-size: 1.1rem; font-weight: 700; color: var(--navy-text);"></p>
+
+            <div style="display: flex; gap: 16px; margin: 16px 0; flex-wrap: wrap; justify-content: center;">
+                <div style="background: var(--question-bg); padding: 14px 24px; border-radius: 16px; text-align: center;">
+                    <div style="font-size: 0.8rem; color: var(--text-subtext); font-weight: 700;">LISTENING SCORE</div>
+                    <div id="score-listen-txt" style="font-size: 1.8rem; font-weight: 900; color: var(--mint-dark);">0/100</div>
+                </div>
+                <div style="background: var(--question-bg); padding: 14px 24px; border-radius: 16px; text-align: center;">
+                    <div style="font-size: 0.8rem; color: var(--text-subtext); font-weight: 700;">READING & WRITING</div>
+                    <div id="score-read-txt" style="font-size: 1.8rem; font-weight: 900; color: var(--mint-dark);">0/100</div>
+                </div>
+                <div style="background: var(--orange-light); padding: 14px 24px; border-radius: 16px; text-align: center; border: 2px solid var(--orange-active);">
+                    <div style="font-size: 0.8rem; color: #9A3412; font-weight: 700;">TOTAL SCORE</div>
+                    <div id="score-total-txt" style="font-size: 1.8rem; font-weight: 900; color: #D97706;">0/200</div>
+                </div>
+            </div>
+
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>Cambridge Starters Knowledge Matrix</th>
+                        <th>Skill</th>
+                        <th>Accuracy (%)</th>
+                        <th>Level</th>
+                    </tr>
+                </thead>
+                <tbody id="report-table-body"></tbody>
+            </table>
+
+            <div style="background: #FFFBEB; border: 2px solid var(--orange-active); border-radius: 16px; padding: 18px; text-align: left; max-width: 750px; width: 100%; margin-top: 10px;">
+                <div style="font-weight: 800; color: #B45309; font-size: 1.05rem; margin-bottom: 6px;">
+                    📝 Teacher's Feedback (Nhận xét từ Ms Mai Thùy):
+                </div>
+                <p id="teacher-comment-content" style="line-height: 1.6; color: var(--navy-text);"></p>
+            </div>
+
+            <button class="btn-submit" style="margin-top: 20px; margin-bottom: 20px;" onclick="reviewCompletedTest()">Review Your Answers</button>
+        </div>
+
+        <!-- MAIN HEADER -->
+        <div class="test-header">
+            <div class="header-title-area">
+                <span style="font-size: 1.3rem;">←</span>
+                <span id="header-skill-title">Listening Test</span>
+            </div>
+            <div class="timer-badge" id="timer-box">
+                <span>⏳</span>
+                <span id="timer-txt">15:00</span>
+            </div>
+            <button class="close-btn" onclick="alert('You are currently taking the test. Please finish all questions!')">×</button>
+        </div>
+
+        <!-- MAIN CONTENT BODY -->
+        <div class="test-body">
+            <div id="question-render-zone">
+                <!-- Dynamically rendered via JS -->
+            </div>
+        </div>
+
+        <!-- SIDE ARROW NAVIGATION -->
+        <div class="side-nav-bar">
+            <button class="btn-side-arrow" onclick="movePart(-1)">‹</button>
+            <button class="btn-side-arrow" onclick="movePart(1)">›</button>
+        </div>
+
+        <!-- FOOTER & PART TABS -->
+        <div class="test-footer">
+            <div class="tabs-group" id="part-tabs-group">
+                <!-- Part tabs -->
+            </div>
+            <div style="display: flex; align-items: center; gap: 14px;">
+                <span id="question-counter-txt" style="font-weight: 700; color: #94A3B8;">Part 1 / 3</span>
+                <button class="btn-submit" id="btn-submit-action" onclick="submitCurrentSkill()">Submit Listening</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SOUND EFFECTS & REAL AUDIO PLAYER ENGINE -->
+    <script>
+        function playDingSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.15);
+                gain.gain.setValueAtTime(0.3, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.8);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.8);
+            } catch (e) {}
+        }
+
+        let audioPlayCountMap = {};
+        let currentAudioElement = null;
+        let audioProgressInterval = null;
+
+        function playRealAudio(pId) {
+            const partIndex = parseInt(pId.replace('P', '')) - 1;
+            const mp3File = TEST_DATA.listening[partIndex].audioPath;
+
+            if (!audioPlayCountMap[pId]) audioPlayCountMap[pId] = 0;
+            if (audioPlayCountMap[pId] >= 2) return;
+
+            if (currentAudioElement) {
+                currentAudioElement.pause();
+                currentAudioElement.currentTime = 0;
+            }
+
+            currentAudioElement = new Audio(mp3File);
+            audioPlayCountMap[pId]++;
+
+            const btn = document.getElementById(`btn-play-${pId}`);
+            const track = document.getElementById(`progress-fill-${pId}`);
+            const timeTxt = document.getElementById(`audio-time-${pId}`);
+            const noteTxt = document.getElementById(`audio-note-${pId}`);
+
+            btn.disabled = true;
+            noteTxt.innerText = `Playing... (${audioPlayCountMap[pId]}/2)`;
+
+            currentAudioElement.play().catch(err => {
+                alert(`⚠️ Cannot find file "${mp3File}". Please make sure audio1.mp3, audio2.mp3, and audio3.mp3 are in the exact same folder as this HTML file!`);
+                btn.disabled = false;
+                audioPlayCountMap[pId]--;
+                noteTxt.innerText = `Max 2 listens`;
+            });
+
+            if (audioProgressInterval) clearInterval(audioProgressInterval);
+            
+            audioProgressInterval = setInterval(() => {
+                if (!currentAudioElement || currentAudioElement.paused) return;
+                
+                let current = Math.floor(currentAudioElement.currentTime);
+                let total = Math.floor(currentAudioElement.duration) || 1;
+                let pct = (current / total) * 100;
+                
+                track.style.width = pct + "%";
+                let minStr = Math.floor(current / 60);
+                let secStr = current % 60 < 10 ? "0" + (current % 60) : (current % 60);
+                timeTxt.innerText = `0${minStr}:${secStr}`;
+            }, 250);
+
+            currentAudioElement.onended = () => {
+                clearInterval(audioProgressInterval);
+                track.style.width = "0%";
+                timeTxt.innerText = "00:00";
+                
+                if (audioPlayCountMap[pId] >= 2) {
+                    btn.disabled = true;
+                    noteTxt.innerText = "No listens remaining (2/2)";
+                } else {
+                    btn.disabled = false;
+                    noteTxt.innerText = `1 listen remaining (${audioPlayCountMap[pId]}/2)`;
+                }
+            };
+        }
+
+        function handleImageError(imgEl, fileNamePrefix) {
+            const currentSrc = imgEl.src;
+            if (currentSrc.endsWith('.png')) {
+                imgEl.src = `${fileNamePrefix}.jpg`;
+            } else if (currentSrc.endsWith('.jpg')) {
+                imgEl.src = `${fileNamePrefix}.jpeg`;
+            } else {
+                imgEl.style.display = 'none';
+                const errBox = document.getElementById(`img-err-${fileNamePrefix}`);
+                if (errBox) {
+                    errBox.style.display = 'block';
+                    errBox.innerHTML = `⚠️ Cannot find image <b>${fileNamePrefix}.png</b> or <b>${fileNamePrefix}.jpg</b>.<br>Please check that your image file is named correctly and placed in the same folder!`;
+                }
+            }
+        }
+    </script>
+
+    <!-- FULL TEST DATA (LISTENING + READING & WRITING) -->
+    <script>
+        const TEST_DATA = {
+            listening: [
+                {
+                    part: 1,
+                    title: "Part 1: Listen and tick (✔) the box.",
+                    translateTitle: "Nghe audio và tích chọn ô vuông A, B hoặc C đúng cho từng câu hỏi.",
+                    imagePath: "p1.png",
+                    audioPath: "audio1.mp3",
+                    questions: [
+                        { id: "P1_Q1", title: "1. Which boy is Tom?", correct: "A", matrix: "Nghe hiểu — Chọn tranh đúng", explain: "Audio clue: Tom is wearing a hat and red shoes -> Correct picture is A." },
+                        { id: "P1_Q2", title: "2. Which is Kim's dad?", correct: "B", matrix: "Nghe hiểu — Chọn tranh đúng", explain: "Audio clue: Kim's dad is wearing jeans and a T-shirt -> Correct picture is B." },
+                        { id: "P1_Q3", title: "3. Which woman is Dan's teacher?", correct: "C", matrix: "Nghe hiểu — Chọn tranh đúng", explain: "Audio clue: Dan's teacher is wearing a yellow dress -> Correct picture is C." },
+                        { id: "P1_Q4", title: "4. Where is the T-shirt?", correct: "A", matrix: "Nghe hiểu — Chọn tranh đúng", explain: "Audio clue: The T-shirt is in the car -> Correct picture is A." }
+                    ]
+                },
+                {
+                    part: 2,
+                    title: "Part 2: Listen and write a name or a number.",
+                    translateTitle: "Nghe audio và viết một tên (name) hoặc một chữ số (number) vào ô trống.",
+                    imagePath: "p2.png",
+                    audioPath: "audio2.mp3",
+                    questions: [
+                        { id: "P2_Q1", title: "1. How many toys has Tom got?", correct: "6", matrix: "Nghe hiểu — Điền tên/số", explain: "Audio: 'He's got six toys!' -> Write: 6." },
+                        { id: "P2_Q2", title: "2. What is the name of Tom's cat?", correct: "Lucy", matrix: "Nghe hiểu — Điền tên/số", explain: "Audio spelling: L-U-C-Y -> Write: Lucy." },
+                        { id: "P2_Q3", title: "3. How many books has Tom got?", correct: "5", matrix: "Nghe hiểu — Điền tên/số", explain: "Audio: 'He's got five books.' -> Write: 5." },
+                        { id: "P2_Q4", title: "4. What is the name of Tom's school?", correct: "Park", matrix: "Nghe hiểu — Điền tên/số", explain: "Audio spelling: P-A-R-K -> Write: Park." },
+                        { id: "P2_Q5", title: "5. Which class is Tom in?", correct: "10", matrix: "Nghe hiểu — Điền tên/số", explain: "Audio: 'He's in class 10.' -> Write: 10." }
+                    ]
+                },
+                {
+                    part: 3,
+                    title: "Part 3: Listen and match names to the correct people in the picture.",
+                    translateTitle: "Nghe audio và chọn tên nhân vật tương ứng với hành động trong tranh (đã xáo trộn đáp án).",
+                    imagePath: "p3.png",
+                    audioPath: "audio3.mp3",
+                    items: [
+                        { id: "Eva", label: "Eva", correctAction: "painting_bee" },
+                        { id: "Hugo", label: "Hugo", correctAction: "with_ball" },
+                        { id: "Kim", label: "Kim", correctAction: "in_tree" },
+                        { id: "Sam", label: "Sam", correctAction: "reading_book" },
+                        { id: "Pat", label: "Pat", correctAction: "with_kite" }
+                    ],
+                    actionOptions: [
+                        { value: "with_ball", label: "Boy holding a purple ball" },
+                        { value: "reading_book", label: "Girl reading a book about bears" },
+                        { value: "in_tree", label: "Girl picking apples in the tree" },
+                        { value: "sleeping", label: "Boy sleeping on the grass (DISTRACTOR)" },
+                        { value: "painting_bee", label: "Girl painting a bee" },
+                        { value: "with_kite", label: "Girl holding a colorful kite" }
+                    ],
+                    matrix: "Nghe hiểu — Nối tên với tranh",
+                    explain: "Audio matching: Kim (in the tree), Eva (painting a bee), Hugo (with the purple ball), Pat (holding the kite), Sam (reading a book)."
+                }
+            ],
+            reading: [
+                {
+                    part: 1,
+                    title: "Part 1: Look and read. Choose 'Yes' or 'No'.",
+                    translateTitle: "Quan sát tranh và bấm chọn Yes (Đúng) hoặc No (Sai) cho từng câu mô tả.",
+                    imagePath: "r1.png",
+                    questions: [
+                        { id: "R1_Q1", title: "1. You can see six apples in the tree.", correct: "No", matrix: "Đọc hiểu tranh (Đúng/Sai)", explain: "There are only 4 red apples in the tree, not 6 -> Choose No[cite: 2]." },
+                        { id: "R1_Q2", title: "2. The dog is brown and white.", correct: "Yes", matrix: "Đọc hiểu tranh (Đúng/Sai)", explain: "The small dog playing on the grass is brown and white -> Choose Yes[cite: 2]." },
+                        { id: "R1_Q3", title: "3. The children are in the house.", correct: "No", matrix: "Đọc hiểu tranh (Đúng/Sai)", explain: "The children are playing outside in the garden -> Choose No[cite: 2]." },
+                        { id: "R1_Q4", title: "4. The boy's ball is purple.", correct: "Yes", matrix: "Đọc hiểu tranh (Đúng/Sai)", explain: "Hugo is sitting on the grass holding a purple ball -> Choose Yes[cite: 2]." },
+                        { id: "R1_Q5", title: "5. The frog is on a book.", correct: "No", matrix: "Đọc hiểu tranh (Đúng/Sai)", explain: "The green frog is sitting on the grass, not on a book -> Choose No[cite: 2]." }
+                    ]
+                },
+                {
+                    part: 2,
+                    title: "Part 2: Look at the pictures. Look at the letters. Write the words.",
+                    translateTitle: "Quan sát từ vựng bộ phận khuôn mặt (Unit 7A) và bấm chọn chữ cái bị xáo trộn bên dưới để sắp xếp thành từ đúng[cite: 1].",
+                    imagePath: "r2.png",
+                    questions: [
+                        { id: "R2_Q1", title: "1.", letters: ["e", "f", "c", "a"], correct: "face", matrix: "Chính tả — Sắp xếp chữ cái", explain: "Number 1 points to the FACE -> Correct spelling is F - A - C - E[cite: 1]." },
+                        { id: "R2_Q2", title: "2.", letters: ["d", "a", "h", "n"], correct: "hand", matrix: "Chính tả — Sắp xếp chữ cái", explain: "Number 2 points to the HAND -> Correct spelling is H - A - N - D[cite: 1]." },
+                        { id: "R2_Q3", title: "3.", letters: ["o", "e", "s", "n"], correct: "nose", matrix: "Chính tả — Sắp xếp chữ cái", explain: "Number 3 points to the NOSE -> Correct spelling is N - O - S - E[cite: 1]." },
+                        { id: "R2_Q4", title: "4.", letters: ["t", "e", "e", "f"], correct: "feet", matrix: "Chính tả — Sắp xếp chữ cái", explain: "Number 4 points to the FEET -> Correct spelling is F - E - E - T[cite: 1]." },
+                        { id: "R2_Q5", title: "5.", letters: ["o", "h", "u", "t", "m"], correct: "mouth", matrix: "Chính tả — Sắp xếp chữ cái", explain: "Number 5 points to the MOUTH -> Correct spelling is M - O - U - T - H[cite: 1]." }
+                    ]
+                },
+                {
+                    part: 3,
+                    title: "Part 3: Read about Giraffes. Drag or click words from the box to fill in the blanks.",
+                    translateTitle: "Đọc bài văn về Hươu cao cổ. Bấm chọn từ trong Ngân hàng từ (Word Bank) để điền vào 5 chỗ trống.",
+                    imagePath: "r3.png",
+                    storyHtml: "Giraffes are very big <span class='word-dropzone' data-idx='0'>[ 1 ]</span>. Giraffes have got four long <span class='word-dropzone' data-idx='1'>[ 2 ]</span> and their tails are very long too. They see with their big brown <span class='word-dropzone' data-idx='2'>[ 3 ]</span>. They like eating <span class='word-dropzone' data-idx='3'>[ 4 ]</span>, but they don't eat meat. They drink <span class='word-dropzone' data-idx='4'>[ 5 ]</span>.",
+                    wordBank: ["animals", "legs", "eyes", "fruit", "water", "shoe"],
+                    correctAnswer: ["animals", "legs", "eyes", "fruit", "water"],
+                    matrix: "Từ vựng & Điền từ theo ngữ cảnh",
+                    explain: "Correct answers: (1) animals, (2) legs, (3) eyes, (4) fruit, (5) water. Giraffes are big animals with 4 long legs, big brown eyes, eating fruit and drinking water[cite: 2]."
+                },
+                {
+                    part: 4,
+                    title: "Part 4: Look at the picture and write ONE-WORD answers.",
+                    translateTitle: "Quan sát tranh phòng khách gia đình và trả lời mỗi câu hỏi bằng ĐÚNG 1 TỪ hoặc 1 SỐ.",
+                    imagePath: "r4.png",
+                    questions: [
+                        { id: "R4_Q1", title: "1. Where is the man's jacket?", correct: "chair", matrix: "Nghe hiểu — Điền tên/số", explain: "The grey jacket is hanging on the green chair -> Write: chair[cite: 1]." },
+                        { id: "R4_Q2", title: "2. How many people are there in the picture?", correct: "5", matrix: "Nghe hiểu — Điền tên/số", explain: "There are 5 people: mum, dad, baby, and 2 older children -> Write: 5 (or five)[cite: 1]." },
+                        { id: "R4_Q3", title: "3. What colour is the woman's skirt?", correct: "orange", matrix: "Nghe hiểu — Điền tên/số", explain: "The mother sitting on the sofa is wearing an orange skirt -> Write: orange[cite: 1]." },
+                        { id: "R4_Q4", title: "4. What is the baby wearing on one of her feet?", correct: "sock", matrix: "Nghe hiểu — Điền tên/số", explain: "The baby has a blue sock on one foot -> Write: sock[cite: 1]." },
+                        { id: "R4_Q5", title: "5. What colour is the girl's hair?", correct: "black", matrix: "Nghe hiểu — Điền tên/số", explain: "The girl sitting next to her mum has black hair -> Write: black[cite: 1]." }
+                    ]
+                }
+            ]
+        };
+
+        let studentName = "";
+        let activeSkill = "listening"; // 'listening' | 'reading'
+        let activePartIdx = 0;
+        let userAnswers = { listening: {}, reading: {} };
+        let isSubmitted = { listening: false, reading: false };
+        let timerSeconds = 15 * 60;
+        let timerInterval = null;
+
+        function startTest() {
+            const input = document.getElementById("student-name-input");
+            if (!input.value.trim()) {
+                alert("Please enter your full name before starting!");
+                return;
+            }
+            studentName = input.value.trim();
+            document.getElementById("modal-start").style.display = "none";
+            switchSkill("listening");
+        }
+
+        function switchSkill(skill) {
+            if (currentAudioElement) {
+                currentAudioElement.pause();
+                currentAudioElement.currentTime = 0;
+            }
+            activeSkill = skill;
+            activePartIdx = 0;
+            timerSeconds = 15 * 60;
+
+            document.getElementById("header-skill-title").innerText = skill === "listening" ? "Listening Test (100 pts)" : "Reading & Writing Test (100 pts)";
+            document.getElementById("btn-submit-action").innerText = skill === "listening" ? "Submit Listening" : "Submit Reading-Writing";
+
+            startTimer();
+            renderTabs();
+            renderPart();
+        }
+
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            updateTimerDisplay();
+
+            timerInterval = setInterval(() => {
+                if (isSubmitted[activeSkill]) {
+                    clearInterval(timerInterval);
+                    return;
+                }
+                timerSeconds--;
+                updateTimerDisplay();
+
+                if (timerSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    alert("Time is up! This skill test will be submitted automatically.");
+                    submitCurrentSkill();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const box = document.getElementById("timer-box");
+            const txt = document.getElementById("timer-txt");
+            let m = Math.floor(timerSeconds / 60);
+            let s = timerSeconds % 60;
+            txt.innerText = `${m < 10 ? "0" + m : m}:${s < 10 ? "0" + s : s}`;
+
+            if (timerSeconds <= 180 && !isSubmitted[activeSkill]) {
+                box.classList.add("warning");
+            } else {
+                box.classList.remove("warning");
+            }
+        }
+
+        function renderTabs() {
+            const group = document.getElementById("part-tabs-group");
+            const parts = TEST_DATA[activeSkill];
+            group.innerHTML = "";
+            parts.forEach((p, i) => {
+                const btn = document.createElement("button");
+                btn.className = `tab-btn ${i === activePartIdx ? "active" : ""}`;
+                btn.innerText = `Part ${p.part}`;
+                btn.onclick = () => {
+                    if (currentAudioElement) {
+                        currentAudioElement.pause();
+                        currentAudioElement.currentTime = 0;
+                    }
+                    activePartIdx = i;
+                    renderTabs();
+                    renderPart();
+                };
+                group.appendChild(btn);
+            });
+        }
+
+        function renderPart() {
+            const zone = document.getElementById("question-render-zone");
+            const partObj = TEST_DATA[activeSkill][activePartIdx];
+            const isSub = isSubmitted[activeSkill];
+            const prefix = activeSkill === "listening" ? `p${partObj.part}` : `r${partObj.part}`;
+
+            document.getElementById("question-counter-txt").innerText = `Part ${partObj.part} / ${TEST_DATA[activeSkill].length}`;
+
+            let html = `
+                <div class="question-panel">
+                    <div class="question-top-bar">
+                        <div class="question-text">${partObj.title}</div>
+                        <button class="btn-translate" onclick="toggleTranslate()">
+                            <span>Dịch</span> <span style="font-size:1.1rem;">🇬🇧</span>
+                        </button>
+                    </div>
+                    <div class="translate-content" id="trans-box">${partObj.translateTitle}</div>
+            `;
+
+            if (activeSkill === "listening") {
+                html += `
+                    <div class="audio-bar">
+                        <button class="btn-play" id="btn-play-P${partObj.part}" onclick="playRealAudio('P${partObj.part}')">▶</button>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="progress-fill-P${partObj.part}"></div>
+                        </div>
+                        <span class="audio-time-txt" id="audio-time-P${partObj.part}">00:00</span>
+                        <span class="audio-count-note" id="audio-note-P${partObj.part}">Max 2 listens</span>
+                    </div>
+                `;
+            }
+
+            html += `
+                <div class="book-img-box">
+                    <img src="${partObj.imagePath}" alt="${prefix} Image" onerror="handleImageError(this, '${prefix}')">
+                    <div class="img-error-note" id="img-err-${prefix}"></div>
+                </div>
+            `;
+
+            // --- RENDER LISTENING PARTS ---
+            if (activeSkill === "listening") {
+                if (partObj.part === 1) {
+                    html += `<div class="mcq-group">`;
+                    partObj.questions.forEach(q => {
+                        const chosen = userAnswers.listening[q.id];
+                        html += `
+                            <div class="mcq-row">
+                                <div class="mcq-title">${q.title}</div>
+                                <div class="pill-options">
+                                    ${['A', 'B', 'C'].map(opt => `
+                                        <button class="pill-btn ${chosen === opt ? 'selected' : ''}" 
+                                                id="btn-${q.id}-${opt}"
+                                                onclick="selectAnswer('${q.id}', '${opt}')" ${isSub ? 'disabled' : ''}>${opt}</button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `;
+                    });
+                    html += `</div>`;
+                }
+                else if (partObj.part === 2) {
+                    html += `<div class="mcq-group">`;
+                    partObj.questions.forEach(q => {
+                        const val = userAnswers.listening[q.id] || "";
+                        html += `
+                            <div class="input-row">
+                                <div class="mcq-title">${q.title}</div>
+                                <input type="text" class="write-input" id="input-${q.id}"
+                                       value="${val}" placeholder="Type word or number..."
+                                       oninput="handleInput('${q.id}', this.value)" ${isSub ? 'disabled' : ''}>
+                            </div>
+                        `;
+                    });
+                    html += `</div>`;
+                }
+                else if (partObj.part === 3) {
+                    if (!userAnswers.listening["P3"]) userAnswers.listening["P3"] = {};
+                    html += `<div class="mcq-group">`;
+                    partObj.items.forEach(it => {
+                        const val = userAnswers.listening["P3"][it.id] || "";
+                        html += `
+                            <div class="match-row">
+                                <span style="font-weight:800; color:var(--mint-dark); min-width:65px; font-size:1.1rem;">${it.label}</span>
+                                <span>➔</span>
+                                <select class="write-input" style="flex:1; width:auto;" onchange="handleMatch('${it.id}', this.value)" ${isSub ? 'disabled' : ''}>
+                                    <option value="">-- Choose correct action in picture --</option>
+                                    ${partObj.actionOptions.map(act => `
+                                        <option value="${act.value}" ${val === act.value ? 'selected' : ''}>${act.label}</option>
+                                    `).join('')}
+                                </select>
+                            </div>
+                        `;
+                    });
+                    html += `</div>`;
+                }
+            }
+            // --- RENDER READING & WRITING PARTS ---
+            else {
+                if (partObj.part === 1) { // YES/NO
+                    html += `<div class="mcq-group">`;
+                    partObj.questions.forEach(q => {
+                        const chosen = userAnswers.reading[q.id];
+                        html += `
+                            <div class="mcq-row">
+                                <div class="mcq-title">${q.title}</div>
+                                <div style="display:flex; gap:10px;">
+                                    <button class="yesno-btn ${chosen === 'Yes' ? 'selected' : ''}" id="btn-${q.id}-Yes"
+                                            onclick="selectAnswer('${q.id}', 'Yes')" ${isSub ? 'disabled' : ''}>Yes</button>
+                                    <button class="yesno-btn ${chosen === 'No' ? 'selected' : ''}" id="btn-${q.id}-No"
+                                            onclick="selectAnswer('${q.id}', 'No')" ${isSub ? 'disabled' : ''}>No</button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    html += `</div>`;
+                }
+                else if (partObj.part === 2) { // SPELLING (7A MINIMALIST)
+                    html += `<div class="mcq-group">`;
+                    partObj.questions.forEach(q => {
+                        if (!userAnswers.reading[q.id]) userAnswers.reading[q.id] = [];
+                        const currentArr = userAnswers.reading[q.id];
+                        html += `
+                            <div class="mcq-row" style="flex-direction: column; align-items: flex-start;">
+                                <div class="mcq-title" style="font-size:1.3rem;">${q.title}</div>
+                                <div class="spelling-slots" id="slots-${q.id}">
+                                    ${q.correct.split('').map((_, i) => `
+                                        <div class="letter-slot" onclick="removeLetter('${q.id}', ${i})">
+                                            ${currentArr[i] || ''}
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                <div class="correct-answer-label" id="ans-label-${q.id}">✔ Correct Answer: ${q.correct.toUpperCase()}</div>
+                                <div class="letter-pool">
+                                    ${q.letters.map(ch => `
+                                        <div class="letter-item" onclick="addLetter('${q.id}', '${ch}', ${q.correct.length})">${ch}</div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `;
+                    });
+                    html += `</div>`;
+                }
+                else if (partObj.part === 3) { // GAP FILL (GIRAFFES)
+                    if (!userAnswers.reading["R3"]) userAnswers.reading["R3"] = ["", "", "", "", ""];
+                    html += `
+                        <div>
+                            <div class="word-bank-box">
+                                ${partObj.wordBank.map(w => `<div class="word-pill" onclick="selectDropWord('${w}')">${w}</div>`).join('')}
+                            </div>
+                            <div style="font-size: 1.15rem; line-height: 2.2; background: white; padding: 18px; border-radius: 16px; border:1px solid #F1F5F9;">
+                                ${partObj.storyHtml}
+                            </div>
+                        </div>
+                    `;
+                }
+                else if (partObj.part === 4) { // ONE-WORD ANSWER
+                    html += `<div class="mcq-group">`;
+                    partObj.questions.forEach(q => {
+                        const val = userAnswers.reading[q.id] || "";
+                        html += `
+                            <div class="input-row">
+                                <div class="mcq-title">${q.title}</div>
+                                <input type="text" class="write-input" id="input-${q.id}"
+                                       value="${val}" placeholder="One word or number..."
+                                       oninput="handleInput('${q.id}', this.value)" ${isSub ? 'disabled' : ''}>
+                            </div>
+                        `;
+                    });
+                    html += `</div>`;
+                }
+            }
+
+            html += `
+                <div class="explain-box" id="explain-box-part">
+                    <div style="font-weight:800; color:#1D4ED8; margin-bottom:4px;">💡 Ms Mai Thùy's Explanation:</div>
+                    <div style="font-size:0.95rem; color:#1E293B;">${partObj.explain || "Check highlighted correct answers above."}</div>
+                </div>
+            </div>`;
+
+            zone.innerHTML = html;
+
+            if (isSub) {
+                applyPostSubmitVisuals(partObj);
+            } else if (activeSkill === "reading" && partObj.part === 3) {
+                bindDragFillEvents();
+            }
+        }
+
+        function selectAnswer(qId, val) {
+            if (isSubmitted[activeSkill]) return;
+            userAnswers[activeSkill][qId] = val;
+            renderPart();
+        }
+
+        function handleInput(qId, val) {
+            userAnswers[activeSkill][qId] = val.trim();
+        }
+
+        function handleMatch(itemId, val) {
+            if (!userAnswers.listening["P3"]) userAnswers.listening["P3"] = {};
+            userAnswers.listening["P3"][itemId] = val;
+        }
+
+        function addLetter(qId, char, maxLen) {
+            if (isSubmitted.reading) return;
+            if (userAnswers.reading[qId].length < maxLen) {
+                userAnswers.reading[qId].push(char);
+                renderPart();
+            }
+        }
+
+        function removeLetter(qId, idx) {
+            if (isSubmitted.reading) return;
+            if (userAnswers.reading[qId][idx]) {
+                userAnswers.reading[qId].splice(idx, 1);
+                renderPart();
+            }
+        }
+
+        let selectedDropWord = null;
+        function selectDropWord(word) {
+            selectedDropWord = word;
+            document.querySelectorAll(".word-pill").forEach(el => el.classList.remove("active-drop"));
+            event.target.classList.add("active-drop");
+        }
+
+        function bindDragFillEvents() {
+            const zones = document.querySelectorAll(".word-dropzone");
+            zones.forEach(z => {
+                const idx = z.getAttribute("data-idx");
+                if (userAnswers.reading["R3"][idx]) {
+                    z.innerText = userAnswers.reading["R3"][idx];
+                    z.style.background = "#E2F7F1";
+                }
+                z.onclick = () => {
+                    if (selectedDropWord) {
+                        userAnswers.reading["R3"][idx] = selectedDropWord;
+                        z.innerText = selectedDropWord;
+                        z.style.background = "#E2F7F1";
+                        selectedDropWord = null;
+                        document.querySelectorAll(".word-pill").forEach(el => el.classList.remove("active-drop"));
+                    } else if (userAnswers.reading["R3"][idx]) {
+                        userAnswers.reading["R3"][idx] = "";
+                        z.innerText = `[ ${parseInt(idx)+1} ]`;
+                        z.style.background = "white";
+                    }
+                };
+            });
+        }
+
+        function toggleTranslate() {
+            const box = document.getElementById("trans-box");
+            box.style.display = (box.style.display === "block") ? "none" : "block";
+        }
+
+        function movePart(step) {
+            const next = activePartIdx + step;
+            if (next >= 0 && next < TEST_DATA[activeSkill].length) {
+                if (currentAudioElement) {
+                    currentAudioElement.pause();
+                    currentAudioElement.currentTime = 0;
+                }
+                activePartIdx = next;
+                renderTabs();
+                renderPart();
+            }
+        }
+
+        function submitCurrentSkill() {
+            if (!confirm(`Are you sure you want to submit your ${activeSkill === 'listening' ? 'Listening' : 'Reading & Writing'} Test?`)) return;
+
+            if (currentAudioElement) currentAudioElement.pause();
+            isSubmitted[activeSkill] = true;
+            playDingSound();
+            triggerConfetti();
+
+            if (activeSkill === "listening") {
+                alert("🎉 Listening Test submitted! Check detailed explanations above, then click OK to start the Reading & Writing Test.");
+                renderPart();
+                setTimeout(() => {
+                    switchSkill("reading");
+                }, 3500);
+            } else {
+                renderPart();
+                setTimeout(() => {
+                    showFinalReport();
+                }, 2000);
+            }
+        }
+
+        function applyPostSubmitVisuals(partObj) {
+            document.getElementById("explain-box-part").style.display = "block";
+
+            if (activeSkill === "listening") {
+                if (partObj.part === 1) {
+                    partObj.questions.forEach(q => {
+                        ['A', 'B', 'C'].forEach(opt => {
+                            const btn = document.getElementById(`btn-${q.id}-${opt}`);
+                            if (opt === q.correct) btn.classList.add("correct");
+                            else if (userAnswers.listening[q.id] === opt && opt !== q.correct) btn.classList.add("wrong");
+                        });
+                    });
+                }
+                else if (partObj.part === 2) {
+                    partObj.questions.forEach(q => {
+                        const inp = document.getElementById(`input-${q.id}`);
+                        if ((userAnswers.listening[q.id] || "").toLowerCase() === q.correct.toLowerCase()) {
+                            inp.style.background = "#DCFCE7";
+                            inp.style.borderColor = "#16A34A";
+                        } else {
+                            inp.style.background = "#FEE2E2";
+                            inp.style.borderColor = "#DC2626";
+                            inp.value += ` (Correct: ${q.correct})`;
+                        }
+                    });
+                }
+            } else {
+                if (partObj.part === 1) {
+                    partObj.questions.forEach(q => {
+                        ['Yes', 'No'].forEach(opt => {
+                            const btn = document.getElementById(`btn-${q.id}-${opt}`);
+                            if (opt === q.correct) btn.classList.add("correct");
+                            else if (userAnswers.reading[q.id] === opt && opt !== q.correct) btn.classList.add("wrong");
+                        });
+                    });
+                }
+                else if (partObj.part === 2) { // SPELLING VISUAL FEEDBACK
+                    partObj.questions.forEach(q => {
+                        const isCorrect = (userAnswers.reading[q.id] || []).join('').toLowerCase() === q.correct.toLowerCase();
+                        const slots = document.getElementById(`slots-${q.id}`);
+                        const ansLabel = document.getElementById(`ans-label-${q.id}`);
+
+                        if (slots) {
+                            slots.querySelectorAll('.letter-slot').forEach(slot => {
+                                slot.classList.add(isCorrect ? 'correct-slot' : 'wrong-slot');
+                            });
+                        }
+                        if (ansLabel && !isCorrect) {
+                            ansLabel.style.display = 'inline-block';
+                        }
+                    });
+                }
+                else if (partObj.part === 4) {
+                    partObj.questions.forEach(q => {
+                        const inp = document.getElementById(`input-${q.id}`);
+                        if ((userAnswers.reading[q.id] || "").toLowerCase() === q.correct.toLowerCase()) {
+                            inp.style.background = "#DCFCE7";
+                            inp.style.borderColor = "#16A34A";
+                        } else {
+                            inp.style.background = "#FEE2E2";
+                            inp.style.borderColor = "#DC2626";
+                            inp.value += ` (Correct: ${q.correct})`;
+                        }
+                    });
+                }
+            }
+        }
+
+        // ==========================================
+        // FINAL 200-POINT SCORE & MATRIX REPORT
+        // ==========================================
+        function showFinalReport() {
+            document.getElementById("modal-report").style.display = "flex";
+            document.getElementById("report-student-name").innerText = `Student Name: ${studentName}`;
+
+            let totalL = 0, correctL = 0;
+            let totalR = 0, correctR = 0;
+            let matrixStats = {};
+
+            TEST_DATA.listening[0].questions.forEach(q => {
+                totalL++;
+                if (!matrixStats[q.matrix]) matrixStats[q.matrix] = { total: 0, correct: 0, skill: "Nghe hiểu" };
+                matrixStats[q.matrix].total++;
+                if (userAnswers.listening[q.id] === q.correct) { correctL++; matrixStats[q.matrix].correct++; }
+            });
+
+            TEST_DATA.listening[1].questions.forEach(q => {
+                totalL++;
+                if (!matrixStats[q.matrix]) matrixStats[q.matrix] = { total: 0, correct: 0, skill: "Nghe hiểu" };
+                matrixStats[q.matrix].total++;
+                if ((userAnswers.listening[q.id] || "").toLowerCase() === q.correct.toLowerCase()) { correctL++; matrixStats[q.matrix].correct++; }
+            });
+
+            TEST_DATA.listening[2].items.forEach(it => {
+                totalL++;
+                let grp = TEST_DATA.listening[2].matrix;
+                if (!matrixStats[grp]) matrixStats[grp] = { total: 0, correct: 0, skill: "Nghe hiểu" };
+                matrixStats[grp].total++;
+                if (userAnswers.listening["P3"] && userAnswers.listening["P3"][it.id] === it.correctAction) { correctL++; matrixStats[grp].correct++; }
+            });
+
+            TEST_DATA.reading[0].questions.forEach(q => {
+                totalR++;
+                if (!matrixStats[q.matrix]) matrixStats[q.matrix] = { total: 0, correct: 0, skill: "Đọc - Viết" };
+                matrixStats[q.matrix].total++;
+                if (userAnswers.reading[q.id] === q.correct) { correctR++; matrixStats[q.matrix].correct++; }
+            });
+
+            TEST_DATA.reading[1].questions.forEach(q => {
+                totalR++;
+                if (!matrixStats[q.matrix]) matrixStats[q.matrix] = { total: 0, correct: 0, skill: "Đọc - Viết" };
+                matrixStats[q.matrix].total++;
+                if ((userAnswers.reading[q.id] || []).join('').toLowerCase() === q.correct.toLowerCase()) { correctR++; matrixStats[q.matrix].correct++; }
+            });
+
+            let r3_grp = TEST_DATA.reading[2].matrix;
+            if (!matrixStats[r3_grp]) matrixStats[r3_grp] = { total: 0, correct: 0, skill: "Đọc - Viết" };
+            TEST_DATA.reading[2].correctAnswer.forEach((ans, idx) => {
+                totalR++;
+                matrixStats[r3_grp].total++;
+                if (userAnswers.reading["R3"] && userAnswers.reading["R3"][idx] === ans) { correctR++; matrixStats[r3_grp].correct++; }
+            });
+
+            TEST_DATA.reading[3].questions.forEach(q => {
+                totalR++;
+                if (!matrixStats[q.matrix]) matrixStats[q.matrix] = { total: 0, correct: 0, skill: "Đọc - Viết" };
+                matrixStats[q.matrix].total++;
+                if ((userAnswers.reading[q.id] || "").toLowerCase() === q.correct.toLowerCase()) { correctR++; matrixStats[q.matrix].correct++; }
+            });
+
+            let scoreL = Math.round((correctL / totalL) * 100);
+            let scoreR = Math.round((correctR / totalR) * 100);
+            document.getElementById("score-listen-txt").innerText = `${scoreL}/100`;
+            document.getElementById("score-read-txt").innerText = `${scoreR}/100`;
+            document.getElementById("score-total-txt").innerText = `${scoreL + scoreR}/200`;
+
+            const tbody = document.getElementById("report-table-body");
+            tbody.innerHTML = "";
+            let lowestGrp = "";
+            let lowestPct = 101;
+
+            for (let grp in matrixStats) {
+                let st = matrixStats[grp];
+                let pct = Math.round((st.correct / st.total) * 100);
+                if (pct < lowestPct) {
+                    lowestPct = pct;
+                    lowestGrp = grp;
+                }
+
+                let badge = "rank-mastered";
+                let label = "Mastered (>80%)";
+                if (pct <= 80 && pct >= 50) { badge = "rank-practice"; label = "Needs Practice (50-80%)"; }
+                else if (pct < 50) { badge = "rank-weak"; label = "Weakness (<50%)"; }
+
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td style="font-weight: 700;">${grp}</td>
+                    <td>${st.skill}</td>
+                    <td><b>${pct}%</b> (${st.correct}/${st.total})</td>
+                    <td><span class="rank-tag ${badge}">${label}</span></td>
+                `;
+                tbody.appendChild(tr);
+            }
+
+            const commentEl = document.getElementById("teacher-comment-content");
+            let advice = "";
+            if (lowestPct > 80) {
+                advice = `Cô Mai Thùy khen ngợi <b>${studentName}</b>! Con đã xuất sắc chinh phục toàn bộ 200 điểm của bài thi Starters với các kỹ năng đều đạt mức Mastered (>80%). Hãy tiếp tục duy trì phong độ tuyệt vời này nhé!`;
+            } else {
+                advice = `Cô Mai Thùy khen ngợi tinh thần làm bài nghiêm túc của <b>${studentName}</b>! Tuy nhiên, qua ma trận năng lực, con cần tập trung ôn luyện thêm ở nhóm <b>"${lowestGrp}" (hiện đạt ${lowestPct}%)</b>. Cô khuyên con chú ý đọc kỹ câu hỏi, soát lại số ít/số nhiều và ôn từ vựng theo chủ đề để đạt điểm tối đa ở bài kiểm tra tới!`;
+            }
+            commentEl.innerHTML = advice;
+        }
+
+        function reviewCompletedTest() {
+            document.getElementById("modal-report").style.display = "none";
+            switchSkill("listening");
+        }
+
+        function triggerConfetti() {
+            const canvas = document.getElementById("confetti-canvas");
+            const ctx = canvas.getContext("2d");
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ["#00A884", "#F5A623", "#1FAA59", "#3B82F6", "#EF4444"];
+            for (let i = 0; i < 80; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 8 + 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: Math.random() * 4 + 2,
+                    speedX: (Math.random() - 0.5) * 2
+                });
+            }
+
+            let frames = 0;
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(p.x, p.y, p.size, p.size);
+                });
+                frames++;
+                if (frames < 110) requestAnimationFrame(animate);
+                else ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            animate();
+        }
+    </script>
+</body>
+</html>
